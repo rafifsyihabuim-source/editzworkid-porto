@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editzwork.id - Portofolio Video Editor Profesional</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://lh3.googleusercontent.com/u/0/d/1gg2VKmSPa10ORrWLcLcxruRHIu7VA_cX" type="image/png">
+    <link rel="shortcut icon" href="https://lh3.googleusercontent.com/u/0/d/1gg2VKmSPa10ORrWLcLcxruRHIu7VA_cX" type="image/png">
+
+    <!-- Google Fonts: Plus Jakarta Sans untuk tipografi modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: {
+                            DEFAULT: '#ff751f', // Oranye Aksen
+                            light: '#ff8e42',
+                            dark: '#e05b0d',
+                            100: '#fff1e6',
+                        },
+                        neutral: {
+                            950: '#0b0f19',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons untuk ikon minimalis -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Custom scrollbar untuk estetika premium */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff751f;
+        }
+
+        /* Animasi Transisi untuk Filter Video */
+        .fade-slide {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        .fade-slide.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            filter: blur(10px);
+        }
+
+        /* Menyembunyikan scrollbar untuk horizontal scroll di HP */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Cursor Oranye (Hanya untuk perangkat desktop/mouse) */
+        @media (pointer: fine) {
+            body {
+                /* Cursor Default (Titik Oranye) */
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff751f'/%3E%3C/svg%3E") 8 8, auto;
+            }
+            a, button, [role="button"], input, select, textarea, .filter-btn, label, summary {
+                /* Cursor Pointer/Hover (Titik dengan efek Glow/Lingkaran tipis) */
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23ff751f' fill-opacity='0.3'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ff751f'/%3E%3C/svg%3E") 12 12, pointer !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-accent/20 selection:text-accent relative min-h-screen">
+
+    <!-- GLOBAL AMBIENT BACKGROUND (Orange Gaussian Blur) -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-slate-50/80">
+        <!-- Orbs Oranye -->
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-accent/20 rounded-full blur-[120px]"></div>
+        <div class="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-orange-400/15 rounded-full blur-[140px]"></div>
+        <div class="absolute bottom-[-10%] left-[10%] w-[700px] h-[700px] bg-accent/15 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- NAVBAR (NAVIGASI) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/60 backdrop-blur-md border-b border-white/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="font-extrabold text-xl tracking-tight text-slate-900">
+                    EDITZWORK<span class="text-accent">.ID</span>
+                </span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#tentang" class="hover:text-accent transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all">Tentang</a>
+                <a href="#sosial" class="hover:text-accent transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all">Sosial Media</a>
+                <a href="#portofolio" class="hover:text-accent transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all">Portofolio</a>
+                <a href="#kontak" class="hover:text-accent transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all">Kontak</a>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-700 hover:text-accent transition-colors" aria-label="Toggle Menu">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-white/50 px-6 py-6 space-y-4 shadow-lg transition-all">
+            <a href="#tentang" class="block font-semibold text-slate-700 hover:text-accent transition-colors py-2">Tentang</a>
+            <a href="#sosial" class="block font-semibold text-slate-700 hover:text-accent transition-colors py-2">Sosial Media</a>
+            <a href="#portofolio" class="block font-semibold text-slate-700 hover:text-accent transition-colors py-2">Portofolio</a>
+            <a href="#kontak" class="block font-semibold text-slate-700 hover:text-accent transition-colors py-2">Kontak</a>
+            <div class="pt-4 border-t border-slate-200 flex flex-col gap-3">
+                <a href="https://wa.me/6282220588391" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 bg-accent hover:bg-accent-dark text-white font-bold rounded-xl transition-all shadow-md shadow-accent/20 flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4"></i> Hubungi Saya
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-36 pb-20 md:pt-48 md:pb-28 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <!-- Konten Utama Hero -->
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/60 backdrop-blur-sm border border-white/50 rounded-full text-accent font-semibold text-xs uppercase tracking-wider mx-auto shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    Tersedia untuk Proyek Baru
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                    Portfolio <br class="hidden md:block">
+                    <span class="text-accent">Video Editor</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Halo! Saya seorang Video Editor profesional spesialisasi iklan komersial, konten kreatif. Membantu brand dan kreator menceritakan kisah mereka dengan storytelling visual
+                </p>
+                
+                <!-- Fokus Utama Keahlian -->
+                <div class="flex flex-wrap justify-center gap-4 pt-12 border-t border-slate-300/40 max-w-2xl mx-auto">
+                    <div class="flex items-center gap-2.5 text-slate-600 bg-white/60 backdrop-blur-sm px-5 py-2.5 rounded-full border border-white/50 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-wider uppercase">Storytelling Visual</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-slate-600 bg-white/60 backdrop-blur-sm px-5 py-2.5 rounded-full border border-white/50 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-wider uppercase">Motion Graphic</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-slate-600 bg-white/60 backdrop-blur-sm px-5 py-2.5 rounded-full border border-white/50 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-wider uppercase">Pacing & Audio Ritmik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG / BIOGRAFI -->
+    <section id="tentang" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Foto Profil -->
+                <div class="lg:col-span-5 relative group">
+                    <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-accent to-accent-light opacity-40 group-hover:opacity-70 transition duration-1000 group-hover:duration-200 blur"></div>
+                    <div class="relative bg-white/80 backdrop-blur-sm p-2 rounded-2xl shadow-xl">
+                        <img src="https://lh3.googleusercontent.com/u/0/d/12qcpbA6GU8R84o8afJn4_JGF-FYhyxEd" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';" 
+                             alt="Video Editor Portrait" 
+                             class="w-full aspect-[4/5] object-cover rounded-xl">
+                    </div>
+                </div>
+
+                <!-- Detail Biografi -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-accent font-bold uppercase tracking-wider text-sm">Tentang Saya</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">About Me</h2>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed text-lg">
+                        Halo, nama saya <strong class="font-extrabold text-slate-900">Rafif Syihab</strong>. 
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        Pengalaman saya di bidang kreatif digital adalah sekitar 3 tahun, dan saya ahli di bidang <strong class="font-bold text-slate-900">Video Editing & Motion Graphics</strong>. Saya dapat menyampaikan cerita yang kuat melalui video.
+                    </p>
+
+                    <!-- Alatan & Keahlian -->
+                    <div class="space-y-3 pt-4">
+                        <p class="font-bold text-slate-900 text-sm tracking-wider uppercase">Alat & Software Andalan</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-white/60 backdrop-blur-sm border border-white/50 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-2 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#9999FF]"></span> Premiere Pro
+                            </span>
+                            <span class="px-4 py-2 bg-white/60 backdrop-blur-sm border border-white/50 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-2 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#cf96fd]"></span> After Effects
+                            </span>
+                            <span class="px-4 py-2 bg-white/60 backdrop-blur-sm border border-white/50 text-slate-800 text-xs font-semibold rounded-lg flex items-center gap-2 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#00C4FF]"></span> CapCut
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SOSIAL MEDIA (LIQUID GLASS) -->
+    <section id="sosial" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Teks dan Tombol Liquid Glass (Sisi Kiri) -->
+                <div class="space-y-8 text-center md:text-left order-2 md:order-1">
+                    <div class="space-y-5">
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-snug md:leading-tight">
+                            Bukan Cuma Mengedit, <br class="hidden md:block">
+                            <span class="text-accent bg-[#ffe0cc] px-2 py-1 box-decoration-clone">Saya Juga Berkarya!</span>
+                        </h2>
+                        <p class="text-slate-700 text-lg leading-relaxed max-w-lg mx-auto md:mx-0">
+                            Selain membantu klien di balik layar, saya aktif membagikan strategi, tren, dan tutorial video editing di media sosial. Ikuti perjalanan kreatif saya dan tonton cuplikan konten eksklusifnya di sini!
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <!-- Button Liquid Glass Instagram -->
+                        <a href="https://www.instagram.com/rafifsyihab/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/50 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl font-bold text-slate-800 hover:bg-accent hover:border-accent hover:text-white hover:shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] hover:-translate-y-1 transition-all duration-300">
+                            <i data-lucide="instagram" class="w-5 h-5 text-pink-600 group-hover:text-white transition-colors"></i>
+                            Kunjungi Instagram
+                        </a>
+                        <!-- Button Liquid Glass TikTok -->
+                        <a href="https://www.tiktok.com/@rafifsyihab.cc" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/50 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl font-bold text-slate-800 hover:bg-accent hover:border-accent hover:text-white hover:shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] hover:-translate-y-1 transition-all duration-300">
+                            <!-- SVG Ikon Tiktok -->
+                            <svg class="w-5 h-5 text-slate-900 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.23-1.07 4.43-2.82 5.83-1.74 1.41-4.05 1.98-6.22 1.63-2.18-.34-4.14-1.57-5.32-3.35-1.18-1.77-1.48-4.04-1-6.11.48-2.07 1.76-3.87 3.53-5.04 1.78-1.17 3.99-1.54 6.06-1.22V12.7c-1.33-.14-2.7.07-3.83.74-1.12.67-1.87 1.83-2.04 3.12-.17 1.28.18 2.61.98 3.63.81 1.01 2.13 1.55 3.44 1.51 1.3-.03 2.54-.64 3.32-1.67.79-1.03 1.13-2.37 1.06-3.68V.02z"/>
+                            </svg>
+                            Kunjungi Tiktok
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gambar (Sisi Kanan, Tanpa Border) -->
+                <div class="order-1 md:order-2 flex justify-center md:justify-end relative">
+                    <img src="https://lh3.googleusercontent.com/u/0/d/1NsvAqy87rHSQQg09GOWWibURYNK3k5JG" alt="Social Media Profile" class="w-full max-w-[280px] md:max-w-[340px] object-contain drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO -->
+    <section id="portofolio" class="py-24 relative text-slate-900">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-accent font-bold uppercase tracking-wider text-xs bg-white/60 px-3 py-1 rounded-full shadow-sm border border-white/50">Karya Terkini</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">Karya Terbaik / Portfolio</h2>
+                <p class="text-slate-700 text-sm md:text-base">Menerjemahkan ide kreatif menjadi klip visual beresolusi tinggi.</p>
+                
+                <!-- Tombol Filter -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button onclick="filterPortfolio('vertical')" id="btn-vertical" class="filter-btn px-5 py-2 rounded-full bg-accent text-white font-bold text-sm hover:bg-accent-dark transition-all shadow-md">Reels & TikTok</button>
+                    <button onclick="filterPortfolio('youtube')" id="btn-youtube" class="filter-btn px-5 py-2 rounded-full bg-white/70 backdrop-blur-sm border border-white/50 text-slate-700 font-bold text-sm hover:bg-white transition-all shadow-sm">YouTube</button>
+                </div>
+            </div>
+
+            <!-- Container Grid dengan Transition (menggunakan class utility Tailwind) -->
+            <div id="video-container" class="relative">
+                <div id="video-grid" class="flex md:flex-wrap overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar gap-4 md:gap-6 mb-16 transition-all duration-500 ease-out transform opacity-100 translate-y-0 blur-0 -mx-6 px-6 md:mx-0 md:px-0 justify-start md:justify-center pb-4 md:pb-0">
+                    <div class="video-card flex-none w-[75vw] sm:w-64 md:w-48 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-[9/16] rounded-xl" src="https://www.youtube.com/embed/X1xGgQUGH08" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">@ajipedia</p></div>
+                    <div class="video-card flex-none w-[75vw] sm:w-64 md:w-48 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-[9/16] rounded-xl" src="https://www.youtube.com/embed/mfcamyrOfcU" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">@saudieduexpo.id</p></div>
+                    <div class="video-card flex-none w-[75vw] sm:w-64 md:w-48 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-[9/16] rounded-xl" src="https://www.youtube.com/embed/KBxmJFD3uSA" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">bhrearka</p></div>
+                    <div class="video-card flex-none w-[75vw] sm:w-64 md:w-48 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-[9/16] rounded-xl" src="https://www.youtube.com/embed/p2LW0MloRkw" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">bhrearka</p></div>
+                    <div class="video-card flex-none w-[75vw] sm:w-64 md:w-48 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-[9/16] rounded-xl" src="https://www.youtube.com/embed/cX9e5ybjKtI" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">bhrearka</p></div>
+                </div>
+
+                <div id="youtube-grid" class="hidden flex md:flex-wrap overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar gap-4 md:gap-6 mb-16 transition-all duration-500 ease-out transform opacity-0 translate-y-8 blur-sm -mx-6 px-6 md:mx-0 md:px-0 justify-start md:justify-center pb-4 md:pb-0">
+                    <div class="video-card flex-none w-[85vw] sm:w-[500px] md:w-80 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/xdXhTyZkqcs" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">@ajipedia</p></div>
+                    <div class="video-card flex-none w-[85vw] sm:w-[500px] md:w-80 snap-center space-y-2 bg-white/50 backdrop-blur-sm p-2 rounded-2xl border border-white/40 shadow-lg"><iframe class="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/1M8Yyy-bt1k" frameborder="0" allowfullscreen></iframe><p class="text-xs font-bold text-center">@ajipedia</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUBUNGI SAYA / SECTION WA -->
+    <section id="kontak" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10">
+            <div class="w-16 h-16 rounded-2xl bg-green-50/80 backdrop-blur-sm text-green-500 flex items-center justify-center mx-auto mb-2 shadow-sm border border-green-100">
+                <i data-lucide="message-square" class="w-8 h-8 fill-current"></i>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-accent font-bold uppercase tracking-wider text-xs bg-white/60 px-3 py-1 rounded-full shadow-sm border border-white/50">Ayo Mulai Proyek Anda</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">Hubungi Saya di WhatsApp</h2>
+                <p class="text-slate-700 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                    Punya ide konten kreatif, video komersial, atau proyek motion graphics? Diskusikan langsung kebutuhan pengeditan video Anda melalui WhatsApp secara cepat, santai, dan gratis!
+                </p>
+            </div>
+            
+            <div class="pt-2">
+                <a href="https://wa.me/6282220588391" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] hover:bg-[#22c35e] text-white font-bold rounded-xl shadow-lg shadow-green-500/20 hover:shadow-xl hover:shadow-green-500/30 hover:-translate-y-0.5 transition-all">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.328-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.135-1.61a11.822 11.822 0 005.91 1.586h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    <span>Hubungi via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-neutral-950 text-slate-400 py-12 border-t border-slate-900 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-slate-800">
+                <a href="#" class="flex items-center gap-2">
+                    <span class="font-extrabold text-lg tracking-tight text-white">
+                        EDITZWORK<span class="text-accent">.ID</span>
+                    </span>
+                </a>
+                <div class="flex flex-wrap gap-6 text-sm justify-center">
+                    <a href="#tentang" class="hover:text-white transition-colors">Tentang</a>
+                    <a href="#sosial" class="hover:text-white transition-colors">Sosial Media</a>
+                    <a href="#portofolio" class="hover:text-white transition-colors">Portofolio</a>
+                    <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+                </div>
+                <div class="flex gap-4">
+                    <a href="https://www.youtube.com/@ajipedia" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-accent hover:text-white flex items-center justify-center transition-all text-slate-400">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://www.instagram.com/rafifsyihab/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-accent hover:text-white flex items-center justify-center transition-all text-slate-400">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center pt-8 text-xs">
+                <p>&copy; 2026 Editzwork.id. Semua hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        // Menu Mobile Toggle
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        btnMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Variabel untuk mencegah klik ganda selama animasi berlangsung
+        let isAnimating = false;
+
+        function filterPortfolio(type) {
+            if (isAnimating) return; // Cegah jika animasi sedang berjalan
+            
+            const vGrid = document.getElementById('video-grid');
+            const yGrid = document.getElementById('youtube-grid');
+            const btnV = document.getElementById('btn-vertical');
+            const btnY = document.getElementById('btn-youtube');
+
+            // Cek jika tombol yang sama diklik, abaikan
+            if ((type === 'vertical' && !vGrid.classList.contains('hidden')) || 
+                (type === 'youtube' && !yGrid.classList.contains('hidden'))) {
+                return;
+            }
+
+            isAnimating = true;
+
+            // Reset style semua tombol
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-accent', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white/70', 'backdrop-blur-sm', 'border', 'border-white/50', 'text-slate-700', 'shadow-sm');
+            });
+
+            // Terapkan style aktif ke tombol yang ditekan
+            const activeBtn = type === 'vertical' ? btnV : btnY;
+            activeBtn.classList.remove('bg-white/70', 'backdrop-blur-sm', 'border', 'border-white/50', 'text-slate-700', 'shadow-sm');
+            activeBtn.classList.add('bg-accent', 'text-white', 'shadow-md');
+
+            const currentGrid = type === 'vertical' ? yGrid : vGrid;
+            const nextGrid = type === 'vertical' ? vGrid : yGrid;
+
+            // Transisi Keluar (Fade Out & Drop & Blur) pada Grid Aktif Saat Ini
+            currentGrid.classList.remove('opacity-100', 'translate-y-0', 'blur-0');
+            currentGrid.classList.add('opacity-0', 'translate-y-8', 'blur-sm');
+
+            // Tunggu transisi keluar selesai sebelum mengubah display
+            setTimeout(() => {
+                currentGrid.classList.add('hidden');
+                nextGrid.classList.remove('hidden');
+                
+                // Paksakan browser untuk merender perubahan sebelum memulai transisi masuk
+                void nextGrid.offsetWidth;
+
+                // Transisi Masuk (Fade In & Slide Up & Unblur) pada Grid yang Baru
+                nextGrid.classList.remove('opacity-0', 'translate-y-8', 'blur-sm');
+                nextGrid.classList.add('opacity-100', 'translate-y-0', 'blur-0');
+
+                // Buka kunci animasi setelah transisi masuk selesai
+                setTimeout(() => {
+                    isAnimating = false;
+                }, 500); 
+            }, 400); // 400ms adalah jeda sebelum mulai animasi masuk (disesuaikan dengan durasi fade out)
+        }
+    </script>
+</body>
+</html>
